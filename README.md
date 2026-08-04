@@ -1,12 +1,12 @@
 <div align="center">
 
-```text
+
 ╔════════════════════════════════════════════════════════════════════╗
 ║                 VIKKRANT POL · OPTIMUS QUANTA                      ║
 ║        PRIVATE PRODUCTION AUTONOMOUS TRADING SOFTWARE              ║
 ║                    INDIA · UNITED STATES                           ║
 ╚════════════════════════════════════════════════════════════════════╝
-```
+
 
 **Founder, Optimus Quanta · Production Autonomous Equity Trading Software · AI Research Agents · Risk-Gated Live Execution**
 

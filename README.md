@@ -8,7 +8,7 @@
                     ╚════════════════════════════════════════════════════════════════════╝
 ```
 
-**Founder, Optimus Quanta · Production Autonomous Trading Software India & US · AI Research Agents · Risk-Gated India Live / US Operations**
+**Founder, Optimus Quanta · Production Autonomous Trading Software for India & US · AI Research Agents · Risk-Gated India Live / US Paper Operations**
 
 *Building private production trading software for systematic research, market scans, backtesting, broker workflows, risk analytics, reconciliation, and live market operations.*
 
@@ -176,19 +176,21 @@ These figures are presented as historical software and infrastructure validation
 
 ## Dual-Market Production Architecture
 
-## Dual-Market Production Architecture
-
 ```mermaid
 flowchart LR
 
     subgraph INDIA["India Production Environment"]
         direction LR
-        IM["India Markets<br/>NSE · F&O · MCX"]
+        IM["India Markets<br/>NSE Equities · F&O · MCX"]
         HI["Helios / Optimus India Runtime"]
         IB["Indian Broker Workflows"]
+        IC["India Risk · State<br/>Reconciliation · Alerts"]
+        IO["India Monitoring<br/>Audit · Recovery"]
 
         IM --> HI
         HI --> IB
+        HI --> IC
+        IC --> IO
     end
 
     subgraph USENV["US Production Environment"]
@@ -196,21 +198,19 @@ flowchart LR
         UM["US Markets<br/>XNYS · US Equities"]
         OU["Optimus US Runtime"]
         AP["Alpaca Paper Workflows"]
+        UC["US Risk · State<br/>Reconciliation Boundaries · Alerts"]
+        UO["US Monitoring<br/>Audit · Recovery"]
 
         UM --> OU
         OU --> AP
+        OU --> UC
+        UC --> UO
     end
 
-    subgraph SHARED["Shared Engineering and Operations"]
-        direction LR
-        CTRL["Risk · State · Reconciliation · Alerts"]
-        OPS["Monitoring · Audit · Recovery"]
+    PRINCIPLES["Shared Engineering Principles<br/>Risk-Gated · Broker-Aware · Fail-Closed"]
 
-        CTRL --> OPS
-    end
-
-    HI --> CTRL
-    OU --> CTRL
+    PRINCIPLES -.-> IC
+    PRINCIPLES -.-> UC
 ```
 
 The two environments are independently deployed and maintain separate market

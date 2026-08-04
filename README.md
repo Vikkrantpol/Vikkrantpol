@@ -8,7 +8,7 @@
                     ╚════════════════════════════════════════════════════════════════════╝
 ```
 
-**Founder, Optimus Quanta · Production Autonomous Trading Software India & US · AI Research Agents · Risk-Gated India Live / US Paper Operations**
+**Founder, Optimus Quanta · Production Autonomous Trading Software India & US · AI Research Agents · Risk-Gated India Live / US Operations**
 
 *Building private production trading software for systematic research, market scans, backtesting, broker workflows, risk analytics, reconciliation, and live market operations.*
 
@@ -20,7 +20,7 @@
 [![NSE](https://img.shields.io/badge/NSE-Equities_%26_F%26O-1F4E79?style=flat-square)](https://nseindia.com)
 [![MCX](https://img.shields.io/badge/MCX-Commodities-B8860B?style=flat-square)](https://mcxindia.com)
 ![US Markets](https://img.shields.io/badge/US_Equities-XNYS_%7C_Alpaca-7B1FA2?style=flat-square)
-![Operations](https://img.shields.io/badge/Operations-India_Live_%7C_US_Paper-2E7D32?style=flat-square)
+![Operations](https://img.shields.io/badge/Operations-India_Live_%7C_US_Live-2E7D32?style=flat-square)
 
 </div>
 

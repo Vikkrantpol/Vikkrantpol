@@ -1,14 +1,15 @@
 <div align="center">
 
 
-╔════════════════════════════════════════════════════════════════════╗
-║                 VIKKRANT POL · OPTIMUS QUANTA                      ║
-║        PRIVATE PRODUCTION AUTONOMOUS TRADING SOFTWARE              ║
-║                    INDIA · UNITED STATES                           ║
-╚════════════════════════════════════════════════════════════════════╝
+```text
+                    ╔════════════════════════════════════════════════════════════════════╗
+                    ║                 VIKKRANT POL · OPTIMUS QUANTA                      ║
+                    ║        PRIVATE PRODUCTION AUTONOMOUS TRADING SOFTWARE              ║
+                    ║                    INDIA · UNITED STATES                           ║
+                    ╚════════════════════════════════════════════════════════════════════╝
+```
 
-
-**Founder, Optimus Quanta · Production Autonomous Equity Trading Software · AI Research Agents · Risk-Gated Live Execution**
+**Founder, Optimus Quanta · Production Autonomous Equity Trading Software India & US · AI Research Agents · Risk-Gated Live Execution**
 
 *Building private production trading software for systematic research, market scans, backtesting, broker workflows, risk analytics, reconciliation, and live market operations.*
 

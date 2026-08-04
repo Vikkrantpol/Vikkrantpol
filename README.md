@@ -230,7 +230,6 @@ The current phase is live forward validation under controlled execution
 authorization. Live-capital activation remains a deliberate operational gate,
 not a missing engineering capability.
 
-The US system is not simply the India software with renamed symbols.
 
 Its market-specific engineering includes:
 
@@ -642,3 +641,8 @@ Open to conversations around **quantitative research**, **production trading sys
 
 ---
 
+<div align="center">
+
+*"The edge isn't in the signal. It's in the system that finds it, validates it, executes it, reconciles it, and survives it."*
+
+</div>

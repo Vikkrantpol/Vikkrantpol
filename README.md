@@ -8,7 +8,7 @@
                     ╚════════════════════════════════════════════════════════════════════╝
 ```
 
-**Founder, Optimus Quanta · Production Autonomous Trading Software for India & US · AI Research Agents · Risk-Gated India Live / US Paper Operations**
+**Founder, Optimus Quanta · Production Autonomous Trading Software for India & US · AI Research Agents · Risk-Gated India / US Operations**
 
 *Building private production trading software for systematic research, market scans, backtesting, broker workflows, risk analytics, reconciliation, and live market operations.*
 

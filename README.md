@@ -63,10 +63,10 @@ Optimus Quanta now operates through two separate market environments:
 
 | Environment | Market | Infrastructure | Broker mode | Current role |
 | :--- | :--- | :--- | :--- | :--- |
-| **Helios / Optimus India** | Indian equities, NSE workflows, supporting NSE F&O and MCX infrastructure | Independent AWS EC2 production runtime | Live operational broker workflows | Operational production system |
-| **Optimus US** | US-listed equities and XNYS-aware workflows | Separate AWS EC2 production runtime | Alpaca paper-only | Operational production-deployed paper system |
+| **Optimus India** | Indian equities, NSE workflows, supporting NSE F&O and MCX infrastructure | Independent AWS EC2 production runtime | Live operational broker workflows | Operational production system |
+| **Optimus US** | US-listed equities and XNYS-aware workflows | Separate AWS EC2 production runtime | Alpaca paper-only testing | Operational production-deployed system |
 
-The US system is deliberately maintained within a paper-only authorization boundary. Live-money US execution is not represented as enabled.
+The US system is deliberately maintained within a paper-only authorization boundary for live forward simulation for few weeks. Live-money US execution is not represented as enabled.
 
 The two environments maintain separate:
 

@@ -101,14 +101,14 @@ Fresh filesystem inventories were completed for both production environments on 
 
 | Build Evidence | Audited Scope |
 | :--- | :--- |
-| India production-root inventory | **789 files · 303,050 text-like lines** |
+| India production-root inventory | **789 files · 303,050 LOC** |
 | India Python surface | **247 files · 106,202 Python lines** |
-| US source-tree inventory | **1,087 files · 383,235 text-like lines** |
+| US source-tree inventory | **1,087 files · 383,235 LOC** |
 | US Python surface | **277 files · 110,907 Python lines** |
 | US non-test Python scope | **156 files · 82,267 Python lines** |
 | US Python test scope | **121 files · 28,640 Python lines** |
 | US complete included test scope | **126 files · 38,880 lines** |
-| Combined audited inventory | **1,876 files · 686,285 text-like lines** |
+| Combined audited inventory | **1,876 files · 686,285 LOC** |
 | Combined Python inventory | **524 files · 217,109 Python lines** |
 | Runtime architecture | Separate India and US EC2 deployments |
 | Research layer | Backtesting, Monte Carlo, walk-forward, stress-scenario review |

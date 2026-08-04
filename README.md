@@ -61,12 +61,19 @@ A private production-grade trading software platform designed around:
 
 Optimus Quanta now operates through two separate market environments:
 
-| Environment | Market | Infrastructure | Broker mode | Current role |
+| Environment | Market | Infrastructure | Broker integration | Current role |
 | :--- | :--- | :--- | :--- | :--- |
-| **Optimus India** | Indian equities, NSE workflows, supporting NSE F&O and MCX infrastructure | Independent AWS EC2 production runtime | Live operational broker workflows | Operational production system |
-| **Optimus US** | US-listed equities and XNYS-aware workflows | Separate AWS EC2 production runtime | Alpaca paper-only testing | Operational production-deployed system |
+| **Optimus India** | Indian equities, NSE workflows, supporting NSE F&O and MCX infrastructure | Independent AWS EC2 production runtime | Live Indian broker workflows | Operational production system |
+| **Optimus US** | US-listed equities and XNYS-aware workflows | Separate AWS EC2 production runtime | Alpaca-connected order, fill and market-data workflows | Operational production system in live forward-validation |
 
-The US system is deliberately maintained within a paper-only authorization boundary for live forward simulation for few weeks. Live-money US execution is not represented as enabled.
+The US platform is fully production-deployed on AWS EC2 with live market data,
+official XNYS session scheduling, broker-backed order-state workflows, durable
+tracking, monitoring, alerting, and recovery controls.
+
+It is currently operating through a controlled forward-validation authorization
+phase before live-capital activation. The present execution boundary uses
+Alpaca's non-capital environment; the surrounding infrastructure is operated as
+a production system.
 
 The two environments maintain separate:
 
@@ -213,12 +220,15 @@ flowchart LR
     PRINCIPLES -.-> UC
 ```
 
-The two environments are independently deployed and maintain separate market
-calendars, time zones, symbol universes, broker boundaries, scheduled workflows,
-runtime services, state boundaries, and recovery paths.
+The US system is not a renamed copy of the India platform. It is an independently
+deployed production environment engineered for US market structure, XNYS
+sessions, Eastern-time scheduling, daylight-saving transitions, early closes,
+US symbol and liquidity controls, Alpaca order-state semantics, continuous
+market-data tracking, and isolated operational boundaries.
 
-The US environment is production-deployed but deliberately restricted to the
-Alpaca paper boundary. Live-money US trading is not represented as enabled.
+The current phase is live forward validation under controlled execution
+authorization. Live-capital activation remains a deliberate operational gate,
+not a missing engineering capability.
 
 The US system is not simply the India software with renamed symbols.
 
@@ -524,7 +534,7 @@ A mobile-first position-sizing tool built around account capital, entry price, s
 | APIs and Services | FastAPI, Flask, REST, SSE |
 | Database / ORM | PostgreSQL, Prisma, SQLite |
 | Indian Broker APIs | Fyers V3, Zerodha, Upstox |
-| US Broker API | Alpaca paper environment |
+| US Broker Integration | Alpaca market-data, order and account workflows |
 | Additional Market APIs | CCXT and adapter-based providers |
 | Strategy Coding | Pine Script |
 | AI / LLMs | OpenRouter, MiniMax, Claude API, OpenAI |
@@ -543,7 +553,7 @@ A mobile-first position-sizing tool built around account capital, entry price, s
 Indian Equities   ████████████████████  Scanning, execution, portfolio, reconciliation
 NSE F&O           ████████████████████  Index and stock options, derivatives workflows
 MCX Commodities   ██████████████████░░  Crude oil, gold, silver research and infrastructure
-US Equities       ██████████████████░░  Liquidity scanning, XNYS scheduling, Alpaca paper operations
+US Equities       ██████████████████░░  Liquidity scanning, XNYS scheduling, broker-backed forward operations
 Options Theory    ████████████████████  Pricing, Greeks, IV, GEX, Max Pain, PCR
 Risk Management   ███████████████████░  Position sizing, exposure, stops, drawdown controls
 Production Ops    ███████████████████░  EC2 services, deployment, monitoring, recovery
@@ -604,7 +614,7 @@ Role-scoped AI employees and research agents are not independently authorized to
 Current work includes:
 
 - operating and hardening the India production environment
-- operating and validating the US Alpaca paper environment
+- operating and validating the US production environment through live forward operation
 - improving US liquidity-aware universe construction
 - strengthening security-type classification
 - improving provider-quality and conflict evidence

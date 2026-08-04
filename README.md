@@ -42,8 +42,8 @@ The private codebase spans **225k+ tracked LOC** across Python runtime, dashboar
 
 | Build Evidence | Scope |
 | :--- | :--- |
-| Codebase scale | 225k+ tracked LOC |
-| Python surface | 91k+ Python LOC |
+| Codebase scale | 300k+ tracked LOC |
+| Python surface | 100k+ Python LOC |
 | Test coverage surface | 522 discovered test definitions |
 | Runtime architecture | Dashboard/API + live trading runtime |
 | Research layer | Backtesting, Monte Carlo, walk-forward, stress-scenario review |

@@ -182,7 +182,7 @@ flowchart LR
     subgraph INDIA["India Production Environment"]
         direction LR
         IM["India Markets<br/>NSE Equities · F&O · MCX"]
-        HI["Helios / Optimus India Runtime"]
+        HI["Optimus India Runtime"]
         IB["Indian Broker Workflows"]
         IC["India Risk · State<br/>Reconciliation · Alerts"]
         IO["India Monitoring<br/>Audit · Recovery"]
@@ -197,7 +197,7 @@ flowchart LR
         direction LR
         UM["US Markets<br/>XNYS · US Equities"]
         OU["Optimus US Runtime"]
-        AP["Alpaca Paper Workflows"]
+        AP["US Broker Workflows"]
         UC["US Risk · State<br/>Reconciliation Boundaries · Alerts"]
         UO["US Monitoring<br/>Audit · Recovery"]
 

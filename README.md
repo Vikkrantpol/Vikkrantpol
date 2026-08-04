@@ -241,7 +241,7 @@ Its market-specific engineering includes:
 - pre-market, regular-session, and post-market classification
 - close-relative scheduled workflows
 - US trade-date normalization
-- Alpaca paper-order IDs and statuses
+- Alpaca broker order IDs, statuses, and confirmed fill semantics
 - broker-confirmed average fill prices
 - first-message readiness and stale-feed monitoring
 - US-specific symbol canonicalization
@@ -281,7 +281,7 @@ Production controls include:
 
 | Control | Operational Purpose |
 | :--- | :--- |
-| Explicit broker mode | Prevent accidental paper/live boundary violations |
+| Explicit execution authorization | Prevent unintended activation outside the approved broker and capital boundary |
 | Market-calendar controls | Ensure jobs run relative to the correct exchange session |
 | Broker-confirmed fill truth | Prevent quote, limit, or signal values from being recorded as fills |
 | Durable execution state | Preserve orders, fills, journals, positions, and lifecycle state |

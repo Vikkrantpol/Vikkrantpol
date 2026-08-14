@@ -10,7 +10,7 @@
 
 **Founder, Optimus Quanta · Production Autonomous Trading Software for India & US · AI Research Agents · Risk-Gated India / US Operations**
 
-*Building private production trading software for systematic research, market scans, backtesting, broker workflows, risk analytics, reconciliation, and live market operations.*
+*Building private production trading software for systematic research, market scans, backtesting, live options forward simulation, broker workflows, risk analytics, reconciliation, and live market operations.*
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Vikkrant_Pol-0A66C2?style=flat-square&logo=linkedin)](https://linkedin.com/in/vikkrantpol)
 [![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
@@ -32,7 +32,7 @@
 
 I'm **Vikkrant Pol**, an IIT Goa graduate and the founder-builder of **Optimus Quanta**, a private production autonomous trading software platform operating through independently deployed Indian and US market environments.
 
-I build systems for **systematic market research, market scanning, backtesting, Monte Carlo simulation, walk-forward validation, broker-connected workflows, risk analytics, dashboards, reconciliation, AI-assisted research agents, deployment controls, and live-operations infrastructure** across Indian equities, NSE F&O, MCX commodities, US equities, and selected multi-market workflows.
+I build systems for **systematic market research, market scanning, backtesting, Monte Carlo simulation, walk-forward validation, live options forward simulation, broker-connected workflows, risk analytics, dashboards, reconciliation, AI-assisted research agents, deployment controls, and live-operations infrastructure** across Indian equities, NSE F&O, MCX commodities, US equities, and selected multi-market workflows.
 
 My work is domain-led and system-focused: translating market research questions into repeatable data workflows, validation tooling, monitoring surfaces, risk controls, execution-aware processes, and operational systems.
 
@@ -51,6 +51,7 @@ A private production-grade trading software platform designed around:
 - backtesting
 - Monte Carlo analysis
 - walk-forward validation
+- live options forward simulation
 - broker workflows
 - portfolio risk
 - execution-state management
@@ -63,8 +64,10 @@ Optimus Quanta now operates through two separate market environments:
 
 | Environment | Market | Infrastructure | Broker integration | Current role |
 | :--- | :--- | :--- | :--- | :--- |
-| **Optimus India** | Indian equities, NSE workflows, supporting NSE F&O and MCX infrastructure | Independent AWS EC2 production runtime | Live Indian broker workflows | Operational production system |
+| **Optimus India** | Indian equities, NSE workflows, supporting NSE F&O and MCX infrastructure | Independent AWS EC2 production runtime + isolated Options Lab runtime | Live Indian broker workflows + read-only NIFTY options market data | Operational production system with isolated live options forward simulation |
 | **Optimus US** | US-listed equities and XNYS-aware workflows | Separate AWS EC2 production runtime | Alpaca-connected order, fill and market-data workflows | Operational production system in live forward-validation |
+
+Optimus India now also exposes an isolated **Optimus Options Lab** through the production dashboard. The lab consumes live read-only NIFTY options data and runs a dedicated **Live Forward Simulation** environment with simulated execution and no broker order route. Its research surface includes multi-expiry capture and replay, strategy preview and comparison, portfolio Greeks, mark-to-market P&L, drawdown and risk alerts, regime diagnostics, scenario analysis, forward-simulation performance reporting, and deterministic readiness/review gates.
 
 The US platform is fully production-deployed on AWS EC2 with live market data,
 official XNYS session scheduling, broker-backed order-state workflows, durable
@@ -144,7 +147,8 @@ Proprietary strategy logic, account data, broker credentials, private execution 
 | Reconciliation | Broker evidence compared with internally persisted position and trade state |
 | Alerting Layer | Telegram notifications, trade updates, reports, and runtime alerts |
 | Data Processing | Intraday, EOD, cache, and structured market-data workflows |
-| Options Analytics | Greeks, implied volatility, PCR, GEX, Max Pain, and derivatives research |
+| Options Forward Simulation | Live read-only NIFTY chain capture, forward-simulation trade lifecycle, P&L/drawdown, portfolio Greeks, scenario and regime analysis, strategy comparison, replay, and readiness gates |
+| Options Analytics | Black-76 / BSM research, implied volatility, smile/term-structure diagnostics, volatility-surface residuals, DTE policy tooling, PCR, GEX, Max Pain, and derivatives research |
 | AI Research Layer | Role-scoped agents for market research, reporting, database queries, and software review |
 | Operations Layer | Authentication, service supervision, deployment manifests, backups, health checks, and recovery |
 
@@ -193,11 +197,16 @@ flowchart LR
         IB["Indian Broker Workflows"]
         IC["India Risk · State<br/>Reconciliation · Alerts"]
         IO["India Monitoring<br/>Audit · Recovery"]
+        OL["Optimus Options Lab<br/>Live Forward Simulation"]
+        OA["Live NIFTY Data · Greeks · Scenarios<br/>Forward-Sim P&L · Risk · Readiness"]
 
         IM --> HI
         HI --> IB
         HI --> IC
         IC --> IO
+        IM --> OL
+        OL --> OA
+        HI -. dashboard navigation / isolated runtime .-> OL
     end
 
     subgraph USENV["US Production Environment"]
@@ -306,6 +315,52 @@ Normal production deployment does not depend on uncontrolled:
 ---
 
 ## Flagship Private Systems
+
+### Optimus Options Lab — Live Forward-Simulation & Advanced Options Research
+
+`Python` `FastAPI` `NIFTY Options` `FYERS Read-Only` `Black-76`  
+`Live Market Data` `Live Forward Simulation` `Greeks` `Scenario Analysis` `Risk Gates`
+
+**Optimus Options Lab** is the isolated options research and **Live Forward Simulation** environment integrated with the Optimus India / Helios Online production dashboard. It is designed for continuous live-market observation, simulated strategy execution, and advanced options validation using live NIFTY market data.
+
+```text
+LIVE NIFTY OPTION CHAIN
+        ↓
+Multi-expiry capture and replay-ready history
+        ↓
+IV / smile / term-structure / surface diagnostics
+        ↓
+Defined-risk strategy preview and comparison
+        ↓
+Payoff, PoP, Greeks and spot/IV scenario analysis
+        ↓
+Forward-simulation account marking and trade lifecycle
+        ↓
+Equity curve · realised/unrealised P&L · drawdown
+        ↓
+Portfolio Greeks · alerts · regime diagnostics
+        ↓
+Readiness gates and auditable human review
+```
+
+| Capability | Current implementation |
+| :--- | :--- |
+| Market-data boundary | Live **read-only** NIFTY option-chain data; no FYERS order capability |
+| Forward simulation | Dedicated simulated account and persisted forward-simulation trade lifecycle |
+| Market history | Multi-expiry capture, recorder health, retention, backup, and replay-ready snapshots |
+| Strategy analytics | Defined-risk previews, payoff curves, probability of profit, Greeks, and scenario grids |
+| Strategy comparison | Same-input bull-put, bear-call, and iron-condor comparison with transparent score components |
+| Performance intelligence | Snapshot marks, realised/unrealised P&L, equity curve, running peak, drawdown, and daily-risk status |
+| Portfolio risk | Net Delta, Gamma, Theta/day, Vega, quote quality, risk alerts, and configurable forward-simulation controls |
+| Regime layer | Forward-basis, India VIX, expiry, implied-move, quote-quality, and event-proxy diagnostics |
+| Volatility diagnostics | Realised volatility, smile metrics, term structure, local IV residuals, and liquidity-weighted surface diagnostics |
+| Expiry diagnostics | Explicit 0DTE–3DTE / 4DTE+ research-policy tooling |
+| Review gates | Deterministic forward-simulation readiness checks plus auditable human review records |
+| Safety model | Live forward-simulation boundary with kill-switch protection and no broker-order capability in this environment |
+
+The Options Lab is intentionally isolated from the Equity runtime: separate application state, database, services, and forward-simulation controls. The public production dashboard provides navigation into the lab without merging its execution or persistence boundaries into the equity system.
+
+---
 
 ### 24Options — Options Intelligence and Execution Platform
 
